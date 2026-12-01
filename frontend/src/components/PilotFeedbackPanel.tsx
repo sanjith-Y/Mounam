@@ -26,8 +26,8 @@ const MODULES = [
   'Smart Quick Access',
   'My Vocabulary',
   'Voice-to-Text',
-  'Voice-to-Sign',
-  'Gesture & Sign Camera',
+  'Text to Sign',
+  'Sign to Voice',
   'SOS Emergency Mode',
   'Caregiver Portal',
   'Accessibility Center',
@@ -238,8 +238,8 @@ export const PilotFeedbackPanel: React.FC = () => {
               <option value="none">No Issue / Suggestion</option>
               <option value="voice_tts">Voice / Text-to-Speech</option>
               <option value="speech_to_text">Voice-to-Text</option>
-              <option value="gesture_camera">Gesture Camera</option>
-              <option value="sign_communication">Voice-to-Sign</option>
+              <option value="gesture_camera">Sign to Voice</option>
+              <option value="sign_communication">Text to Sign</option>
               <option value="accessibility">Accessibility / Contrast / Size</option>
               <option value="navigation">Navigation / Layout</option>
               <option value="performance">Speed / Performance</option>

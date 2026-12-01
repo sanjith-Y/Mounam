@@ -79,7 +79,7 @@ python3 -m pytest tests/ -v
 
 ---
 
-## Phase 7: Gesture Recognition
+## Phase 7: Sign to Voice (Gesture Recognition)
 
 | # | Test | Expected Result |
 |---|------|-----------------|

@@ -9,12 +9,12 @@ import {
   Trash2,
   Edit2,
   Loader2,
-  Hand,
   Database,
   Download,
   PlusCircle,
   Sparkles,
-  Layers
+  Layers,
+  Video
 } from 'lucide-react';
 import { Button } from './Button';
 import { handLandmarkService, HandLandmarkPoint } from '../services/handLandmarkService';
@@ -404,14 +404,14 @@ export const GestureRecognition: React.FC<GestureRecognitionProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <span className="p-2 bg-brand-purple-50 text-brand-purple-600 rounded-xl">
-              <Hand className="w-5 h-5" />
+              <Video className="w-5 h-5" />
             </span>
             <h2 className="text-xl font-black text-slate-900 tracking-tight">
-              Sign Language Recognition & Computer Vision
+              Sign to Voice Communication
             </h2>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            MediaPipe local landmark normalization & temporal sequence processing.
+            Real-time contactless camera gesture &amp; sign recognition via MediaPipe → Review, edit, and speak with voice synthesis.
           </p>
         </div>
 

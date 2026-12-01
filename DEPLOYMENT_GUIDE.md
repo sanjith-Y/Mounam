@@ -173,7 +173,7 @@ curl http://localhost:8000/api/ai/status
 ## Performance Notes
 
 - **Bundle**: ~646 kB JS (Lucide + MediaPipe). Split into 4 chunks via `vite.config.ts` manual chunks: `mediapipe`, `lucide`, `firebase`, `vendor`.
-- **MediaPipe WASM**: Downloaded on first gesture camera use — ~8 MB. Cached by browser thereafter.
+- **MediaPipe WASM**: Downloaded on first Sign to Voice (gesture camera) use — ~8 MB. Cached by browser thereafter.
 - **Local-first**: All personalization, vocabulary, gesture mappings, accessibility settings use `localStorage` — zero network latency for most features.
 
 ---

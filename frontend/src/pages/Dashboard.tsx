@@ -36,6 +36,9 @@ import {
   BookOpen,
   ShieldCheck,
   MessageSquarePlus,
+  Video,
+  ChevronDown,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { Button } from '../components/Button';
 import { apiService, PhraseItem } from '../services/api';
@@ -44,6 +47,7 @@ import { personalizationService } from '../services/personalizationService';
 import { VoiceToTextSection } from '../components/VoiceToTextSection';
 import { GestureRecognition } from '../components/GestureRecognition';
 import { VoiceToSignCommunication } from '../components/VoiceToSignCommunication';
+import { ImageToISLRecognition } from '../components/ImageToISLRecognition';
 import { EmergencyMode } from '../components/EmergencyMode';
 import { CaregiverDashboard } from '../components/CaregiverDashboard';
 import { AccessibilityCenter } from '../components/AccessibilityCenter';
@@ -63,6 +67,7 @@ type TabView =
   | 'voicetotext'
   | 'voicetosign'
   | 'gestures'
+  | 'imagetoisl'
   | 'emergency'
   | 'caregiver'
   | 'accessibility'
@@ -96,6 +101,7 @@ export const Dashboard: React.FC = () => {
     emergencyParam ? 'emergency' : tabParam || 'dashboard'
   );
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showMoreSidebar, setShowMoreSidebar] = useState(false);
   const [historyFilter, setHistoryFilter] = useState<'all' | 'favorites'>('all');
 
   // Accessibility: Simple Mode Toggle
@@ -421,12 +427,18 @@ export const Dashboard: React.FC = () => {
     return matchesCat && matchesQuery;
   });
 
+  // Primary Final Navigation (Home, Voice to Text, Text to Sign, Sign to Voice)
   const sidebarItems: Array<{ id: TabView; label: string; icon: React.ReactNode }> = [
-    { id: 'dashboard', label: 'Dashboard', icon: <Home className="w-5 h-5" /> },
+    { id: 'dashboard', label: 'Home', icon: <Home className="w-5 h-5" /> },
+    { id: 'voicetotext', label: 'Voice to Text', icon: <Mic className="w-5 h-5" /> },
+    { id: 'voicetosign', label: 'Text to Sign', icon: <Hand className="w-5 h-5" /> },
+    { id: 'gestures', label: 'Sign to Voice', icon: <Video className="w-5 h-5" /> },
+    { id: 'imagetoisl', label: 'Image to ISL', icon: <ImageIcon className="w-5 h-5" /> },
+  ];
+
+  // Secondary Tools (Available in collapsible section)
+  const secondarySidebarItems: Array<{ id: TabView; label: string; icon: React.ReactNode }> = [
     { id: 'communication', label: 'My Communication', icon: <MessageSquare className="w-5 h-5" /> },
-    { id: 'voicetotext', label: 'Voice-to-Text', icon: <Mic className="w-5 h-5" /> },
-    { id: 'voicetosign', label: 'Voice-to-Sign', icon: <Hand className="w-5 h-5" /> },
-    { id: 'gestures', label: 'Gesture Camera', icon: <Activity className="w-5 h-5" /> },
     { id: 'emergency', label: 'SOS Emergency', icon: <AlertTriangle className="w-5 h-5 text-red-600 animate-pulse" /> },
     { id: 'caregiver', label: 'Caregiver Portal', icon: <Users className="w-5 h-5" /> },
     { id: 'accessibility', label: 'Accessibility Center', icon: <SlidersHorizontal className="w-5 h-5" /> },
@@ -485,7 +497,7 @@ export const Dashboard: React.FC = () => {
             </div>
 
             {/* Navigation links (scrollable inside sidebar so items never overflow) */}
-            <nav className="p-3 space-y-1 flex-1 overflow-y-auto">
+            <nav className="p-3 space-y-1.5 flex-1 overflow-y-auto">
               {sidebarItems.map((item) => (
                 <button
                   key={item.id}
@@ -505,6 +517,41 @@ export const Dashboard: React.FC = () => {
                   <span>{item.label}</span>
                 </button>
               ))}
+
+              {/* Collapsible Secondary Tools */}
+              <div className="pt-3 border-t border-slate-100/80">
+                <button
+                  onClick={() => setShowMoreSidebar(!showMoreSidebar)}
+                  className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-50 transition-colors"
+                >
+                  <span>More Tools</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showMoreSidebar ? 'rotate-180' : ''}`} />
+                </button>
+
+                {showMoreSidebar && (
+                  <div className="space-y-1 pt-1.5 animate-in fade-in duration-150">
+                    {secondarySidebarItems.map((item) => (
+                      <button
+                        key={item.id}
+                        onClick={() => {
+                          setActiveTab(item.id);
+                          setSidebarOpen(false);
+                        }}
+                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                          activeTab === item.id
+                            ? 'bg-brand-purple-800 text-white shadow-soft-sm'
+                            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/70'
+                        }`}
+                      >
+                        <span className={activeTab === item.id ? 'text-white' : 'text-slate-400'}>
+                          {item.icon}
+                        </span>
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </nav>
 
           {/* Sidebar Footer with Logout & Return Home */}
@@ -905,10 +952,17 @@ export const Dashboard: React.FC = () => {
             </div>
           )}
 
-          {/* VIEW: GESTURE RECOGNITION (PHASE 7) */}
+          {/* VIEW: SIGN TO VOICE COMMUNICATION (PHASE 7) */}
           {activeTab === 'gestures' && (
             <div className="space-y-6">
               <GestureRecognition />
+            </div>
+          )}
+
+          {/* VIEW: IMAGE TO ISL RECOGNITION */}
+          {activeTab === 'imagetoisl' && (
+            <div className="space-y-6">
+              <ImageToISLRecognition />
             </div>
           )}
 
@@ -1003,6 +1057,93 @@ export const Dashboard: React.FC = () => {
                     <span>Open Touch Board & Sentence Builder</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
+                </div>
+              </div>
+
+              {/* PRIMARY COMMUNICATION MODES (FEATURE CARDS) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {/* 1. Voice to Text Card */}
+                <div
+                  onClick={() => setActiveTab('voicetotext')}
+                  className="p-5 rounded-3xl border-2 border-blue-200 bg-gradient-to-br from-blue-50/70 to-white hover:border-blue-500 cursor-pointer transition-all duration-200 shadow-soft-sm hover:shadow-soft-md hover:scale-[1.01] group"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-700 group-hover:scale-105 transition-transform">
+                      <Mic className="w-6 h-6" />
+                    </div>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100/80 text-blue-800">
+                      Speech → Text
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight group-hover:text-blue-800 transition-colors">
+                    Voice to Text
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Speak into your microphone with live transcription, AI polish, and spoken verification.
+                  </p>
+                </div>
+
+                {/* 2. Text to Sign Card */}
+                <div
+                  onClick={() => setActiveTab('voicetosign')}
+                  className="p-5 rounded-3xl border-2 border-purple-200 bg-gradient-to-br from-purple-50/70 to-white hover:border-purple-500 cursor-pointer transition-all duration-200 shadow-soft-sm hover:shadow-soft-md hover:scale-[1.01] group"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-purple-700 group-hover:scale-105 transition-transform">
+                      <Hand className="w-6 h-6" />
+                    </div>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100/80 text-purple-800">
+                      Text → Sign
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight group-hover:text-purple-800 transition-colors">
+                    Text to Sign
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Convert typed text or spoken words into verified sign language demonstrations and visual guides.
+                  </p>
+                </div>
+
+                {/* 3. Sign to Voice Card */}
+                <div
+                  onClick={() => setActiveTab('gestures')}
+                  className="p-5 rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/70 to-white hover:border-indigo-500 cursor-pointer transition-all duration-200 shadow-soft-sm hover:shadow-soft-md hover:scale-[1.01] group"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-12 h-12 rounded-2xl bg-indigo-100 flex items-center justify-center text-indigo-700 group-hover:scale-105 transition-transform">
+                      <Video className="w-6 h-6" />
+                    </div>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100/80 text-indigo-800">
+                      Sign → Speech
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight group-hover:text-indigo-800 transition-colors">
+                    Sign to Voice
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Real-time contactless camera gesture &amp; sign recognition with MediaPipe. Edit and speak aloud.
+                  </p>
+                </div>
+
+                {/* 4. Image to ISL Card */}
+                <div
+                  onClick={() => setActiveTab('imagetoisl')}
+                  className="p-5 rounded-3xl border-2 border-fuchsia-200 bg-gradient-to-br from-fuchsia-50/70 to-white hover:border-fuchsia-500 cursor-pointer transition-all duration-200 shadow-soft-sm hover:shadow-soft-md hover:scale-[1.01] group"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-12 h-12 rounded-2xl bg-fuchsia-100 flex items-center justify-center text-fuchsia-700 group-hover:scale-105 transition-transform">
+                      <ImageIcon className="w-6 h-6" />
+                    </div>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-100/80 text-fuchsia-800">
+                      Image → ISL
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight group-hover:text-fuchsia-800 transition-colors">
+                    Image to ISL
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Upload JPG/PNG gesture images for AI landmark detection, English voice, and 3D reproduction.
+                  </p>
                 </div>
               </div>
 
@@ -1563,15 +1704,15 @@ export const Dashboard: React.FC = () => {
       {/* MOBILE BOTTOM NAVIGATION BAR (One-Handed Accessible Operation) */}
       <nav
         aria-label="Mobile quick navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-lg"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shadow-lg"
       >
         {(
           [
             { id: 'dashboard', label: 'Home', icon: <Home className="w-5 h-5" /> },
-            { id: 'two_way_communication', label: '2-Way', icon: <MessageSquare className="w-5 h-5" /> },
-            { id: 'voicetotext', label: 'Voice', icon: <Mic className="w-5 h-5" /> },
-            { id: 'voicetosign', label: 'Sign', icon: <Hand className="w-5 h-5" /> },
-            { id: 'emergency', label: 'SOS', icon: <AlertTriangle className="w-5 h-5 text-red-600" /> },
+            { id: 'voicetotext', label: 'Voice to Text', icon: <Mic className="w-5 h-5" /> },
+            { id: 'voicetosign', label: 'Text to Sign', icon: <Hand className="w-5 h-5" /> },
+            { id: 'gestures', label: 'Sign to Voice', icon: <Video className="w-5 h-5" /> },
+            { id: 'imagetoisl', label: 'Image to ISL', icon: <ImageIcon className="w-5 h-5" /> },
           ] as Array<{ id: TabView; label: string; icon: React.ReactNode }>
         ).map((navItem) => (
           <button
@@ -1580,16 +1721,14 @@ export const Dashboard: React.FC = () => {
               setActiveTab(navItem.id);
               setSidebarOpen(false);
             }}
-            className={`flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-2 py-1 rounded-xl text-[11px] font-bold transition-colors ${
+            className={`flex flex-col items-center justify-center min-w-0 min-h-[48px] px-1 py-1 rounded-xl text-[9.5px] sm:text-[11px] font-bold transition-colors ${
               activeTab === navItem.id
-                ? navItem.id === 'emergency'
-                  ? 'bg-red-50 text-red-700'
-                  : 'bg-brand-purple-50 text-brand-purple-900'
+                ? 'bg-brand-purple-50 text-brand-purple-900'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             {navItem.icon}
-            <span className="mt-0.5">{navItem.label}</span>
+            <span className="mt-0.5 truncate max-w-full">{navItem.label}</span>
           </button>
         ))}
       </nav>

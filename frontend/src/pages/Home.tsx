@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   MessageSquare,
   Sparkles,
-  Camera,
+  Video,
   Globe2,
   BookmarkPlus,
   AlertTriangle,
@@ -69,11 +69,11 @@ export const Home: React.FC = () => {
     },
     {
       id: "gesture",
-      icon: <Camera className="w-6 h-6 text-indigo-600" />,
-      title: "Gesture Recognition",
-      desc: "Contactless hand gesture tracking via MediaPipe and webcam for users who cannot touch a screen or use standard mice.",
-      status: "Scheduled for Phase 6",
-      badgeColor: "bg-slate-100 text-slate-700 border-slate-200"
+      icon: <Video className="w-6 h-6 text-indigo-600" />,
+      title: "Sign to Voice",
+      desc: "Contactless hand gesture and sign recognition via MediaPipe and camera. Translates visual signs into clear spoken voice.",
+      status: "Active (MediaPipe AI)",
+      badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200"
     },
     {
       id: "emergency",

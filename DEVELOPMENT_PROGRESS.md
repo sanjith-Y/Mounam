@@ -50,7 +50,7 @@ Secondary Tagline: *"You Sign. I Speak. We Understand."*
   - Built `GestureRecognitionService` (`frontend/src/services/gestureRecognitionService.ts`) with geometric angles, multi-frame stability filtering (6-frame window), cooldown prevention, and custom mapping persistence.
   - Recognizes candidate gestures: Open Palm (Stop/Wait), Thumbs Up (Yes), Thumbs Down (No), Raised Index (Wait/Attention), Victory (Peace/OK), and Closed Fist (configurable emergency help).
   - Built `GestureRecognition` component (`frontend/src/components/GestureRecognition.tsx`) with user-controlled camera start/stop, camera flipping, skeleton overlay, custom mapping editor, and gesture communication history.
-  - Integrated into main Dashboard navigation under "Gesture Camera".
+  - Integrated into main Dashboard navigation under "Sign to Voice".
 
 - [x] **Phase 8: Sign Language Recognition Architecture & Dataset Strategy**
   - Built `LandmarkNormalizationService` (`frontend/src/services/landmarkNormalizationService.ts`): Translation invariant (wrist-centering), scale invariant (palm length scaling), and handedness canonicalization (left-hand horizontal mirroring).

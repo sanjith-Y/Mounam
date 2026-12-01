@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Sparkles,
-  Camera,
+  Video,
   Globe,
   BookmarkCheck,
   AlertOctagon,
@@ -44,15 +44,15 @@ export const Features: React.FC = () => {
     },
     {
       id: "gesture",
-      icon: <Camera className="w-8 h-8 text-brand-blue-600" />,
-      title: "3. MediaPipe Hand Gesture Recognition",
-      subtitle: "Contactless communication using any standard web camera",
-      description: "For users who cannot touch a screen or use a mouse, MOUNAM utilizes computer vision with MediaPipe Hands to recognize key gestures—such as Thumbs Up (Yes), Open Palm (Stop/Wait), and Closed Fist (Help alert)—directly inside the browser with zero cloud image transmission.",
+      icon: <Video className="w-8 h-8 text-brand-blue-600" />,
+      title: "3. Sign to Voice Communication (MediaPipe Gesture Recognition)",
+      subtitle: "Contactless sign and gesture communication using any standard web camera",
+      description: "For users who communicate via sign language or cannot touch a screen, MOUNAM utilizes computer vision with MediaPipe Hands to recognize key signs and gestures—such as Thumbs Up (Yes), Open Palm (Stop/Wait), and Closed Fist (Help alert)—directly inside the browser, transforming signs into clear spoken voice.",
       points: [
-        "100% on-device local gesture processing for absolute privacy",
+        "100% on-device local sign and gesture processing for absolute privacy",
         "Supports standard laptop webcams and smartphone cameras",
-        "Configurable custom gesture mappings in caregiver settings",
-        "Audible and visual confirmation cues"
+        "Converts recognized gestures and signs into articulate spoken voice",
+        "Audible and visual confirmation cues before vocalization"
       ]
     },
     {

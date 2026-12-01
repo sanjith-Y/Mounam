@@ -96,9 +96,9 @@ export const TwoWayCommunication: React.FC = () => {
           >
             <Camera className="w-5 h-5 shrink-0" />
             <div>
-              <p className="text-xs font-black uppercase tracking-wider">Side A: Sign User</p>
+              <p className="text-xs font-black uppercase tracking-wider">Side A: Sign to Voice</p>
               <p className={`text-xs ${viewMode === 'sign_to_speech' ? 'text-purple-100' : 'text-slate-500'}`}>
-                SIGN → TEXT / SPEECH
+                SIGN TO VOICE
               </p>
             </div>
           </button>
@@ -114,9 +114,9 @@ export const TwoWayCommunication: React.FC = () => {
           >
             <Mic className="w-5 h-5 shrink-0" />
             <div>
-              <p className="text-xs font-black uppercase tracking-wider">Side B: Hearing User</p>
+              <p className="text-xs font-black uppercase tracking-wider">Side B: Text to Sign</p>
               <p className={`text-xs ${viewMode === 'speech_to_sign' ? 'text-blue-100' : 'text-slate-500'}`}>
-                SPEECH / TYPE → SIGN / TEXT
+                TEXT / SPEECH → SIGN
               </p>
             </div>
           </button>
@@ -287,7 +287,7 @@ export const TwoWayCommunication: React.FC = () => {
                 <div className="flex items-center gap-2 px-2">
                   <Hand className="w-4 h-4 text-brand-purple-700" />
                   <span className="text-xs font-black uppercase tracking-wider text-brand-purple-900">
-                    Person A — Sign Language → Text &amp; Speech
+                    Person A — Sign to Voice (Sign → Speech)
                   </span>
                 </div>
                 <GestureRecognition
@@ -301,7 +301,7 @@ export const TwoWayCommunication: React.FC = () => {
                 <div className="flex items-center gap-2 px-2">
                   <Mic className="w-4 h-4 text-brand-blue-700" />
                   <span className="text-xs font-black uppercase tracking-wider text-brand-blue-900">
-                    Person B — Voice / Type → Sign Language Display
+                    Person B — Text to Sign (Type / Voice → Sign Language)
                   </span>
                 </div>
                 <VoiceToSignCommunication

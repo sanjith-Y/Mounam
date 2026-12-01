@@ -31,6 +31,8 @@ wheels/
 # Build artifacts
 dist/
 build/
+*.class
+java-backend/bin/
 
 # Logs
 logs

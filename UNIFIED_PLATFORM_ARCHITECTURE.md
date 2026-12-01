@@ -32,8 +32,8 @@ All routes are wrapped in `<AccessibilityProvider>` → `<AuthProvider>` → `<B
 ## 2. Unified Navigation System
 
 ### Desktop
-- Persistent left sidebar (`Dashboard.tsx`) with 17 unified entries:
-  `Dashboard`, `My Communication`, `Voice-to-Text`, `Voice-to-Sign`, `Gesture Camera`, `SOS Emergency`, `Caregiver Portal`, `Accessibility Center`, `Quick Phrases`, `Smart Quick Access`, `My Vocabulary`, `My Favorites`, `Communication History`, `Privacy & Personalization`, `Pilot Feedback`, `Settings`, `Help & Support`.
+- Persistent left sidebar (`Dashboard.tsx`) with unified entries:
+  `Home`, `Voice to Text`, `Voice to Sign`, `Sign to Voice`, `My Communication`, `SOS Emergency`, `Caregiver Portal`, `Accessibility Center`, `Quick Phrases`, `Smart Quick Access`, `My Vocabulary`, `My Favorites`, `Communication History`, `Privacy & Personalization`, `Pilot Feedback`, `Settings`, `Help & Support`.
 - Sticky topbar with:
   - `Simple Mode` toggle
   - Shared Language Selector (`en`, `ta`, `hi`, `ml`, `te`, `kn`) synced to `AccessibilityContext`
@@ -43,7 +43,7 @@ All routes are wrapped in `<AccessibilityProvider>` → `<AuthProvider>` → `<B
 
 ### Mobile
 - Collapsible slide-out drawer for all 17 modules
-- Fixed **Mobile Bottom Navigation Bar** (`Home`, `Phrases`, `Voice`, `Sign`, `SOS`) with ≥48px touch targets for one-handed operation and `pb-24` main content clearance.
+- Fixed **Mobile Bottom Navigation Bar** (`Home`, `Voice to Text`, `Voice to Sign`, `Sign to Voice`) with ≥48px touch targets for one-handed operation and `pb-24` main content clearance.
 
 ---
 
